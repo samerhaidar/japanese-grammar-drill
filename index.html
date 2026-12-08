@@ -45,24 +45,51 @@
   .regtag.plain{color:var(--warn);background:var(--warnbg);border-color:rgba(255,198,92,.32)}
   .regtag[hidden]{display:none}
   .regtag.both{color:var(--muted);background:var(--bg2);border-color:var(--line)}
+  .tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px}
+  .tags .badge,.tags .regtag{margin:0}
   .en{font-size:22px;line-height:1.4;font-weight:600;margin:0 0 12px}
   .base{display:inline-flex;align-items:center;gap:9px;background:var(--bg2);border:1px solid var(--line);
     border-radius:10px;padding:7px 12px;margin-bottom:18px;font-size:13px;color:var(--muted)}
   .base .bj{font-family:var(--jp);font-size:17px;color:var(--txt)}
   .base .brr{font-style:italic}
-  .opt{display:none;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-  .opt.show{display:flex}
-  .opt .o{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--muted)}
-  .opt .o span{font-family:var(--jp);font-size:16px;color:var(--txt);margin-right:7px}
-  .opt .lbl{font-size:12px;color:#5b6675;align-self:center;margin-right:2px}
+  .opt{display:none;margin:18px 0 4px}
+  .opt.show{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+  .opt .o{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+    background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:58px;
+    color:var(--txt);font-weight:500;text-align:left;cursor:pointer;
+    transition:border-color .15s,background .15s,opacity .2s,transform .05s}
+  .opt .o:hover{filter:none;border-color:var(--accent);background:rgba(110,168,254,.08)}
+  .opt .o:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .opt .o .oj{font-family:var(--jp);font-size:18px;line-height:1.3}
+  .opt .o .or{font-size:12px;color:var(--muted);font-style:italic;font-weight:400}
+  .opt .o .ok{position:absolute;top:7px;right:9px;font-size:10px;line-height:1;color:#5b6675;
+    border:1px solid var(--line);border-radius:4px;padding:2px 5px;font-weight:600}
+  .opt .o.right{border-color:var(--good);background:var(--goodbg)}
+  .opt .o.right .oj{color:var(--good)}
+  .opt .o.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt .o:disabled{opacity:1}
+  .opt.done .o{cursor:default}
+  .opt.done .o:not(.right):not(.wrong){opacity:.4}
+  .opt.done .o:hover{background:var(--bg2);border-color:var(--line)}
+  .opt.done .o.right:hover{background:var(--goodbg);border-color:var(--good)}
+  .opt.done .o.wrong:hover{background:var(--badbg);border-color:var(--bad)}
+  @media (hover:none){ .opt .o .ok{display:none} }
+  /* choice questions: options are the input; typing is optional */
+  .inrow.optmode input, .inrow.optmode #go{display:none}
+  .inrow.optmode.typing input, .inrow.optmode.typing #go{display:block}
+  .inrow.optmode.answered #go{display:block;width:100%}
+  .inrow.optmode.answered input{display:none}
+  .inrow.optmode:not(.typing):not(.answered){margin:0}
+  #typeBtn::before{content:'⌨ '}
   .jp{font-family:var(--jp);font-size:22px;line-height:1.8;margin:0 0 6px;color:#dbe6f5}
-  .rom{font-size:14px;color:var(--muted);font-style:italic;line-height:1.6}
+  .rom{font-size:14px;color:var(--muted);font-style:italic;line-height:1.6;margin:0}
+  .jp + .rom{margin-top:2px}
   .blank{display:inline-block;min-width:110px;border-bottom:2px dashed var(--accent);
     text-align:center;color:var(--accent);opacity:.75}
   .rom .blank{min-width:90px;font-size:13px}
   .reveal .blank{border-bottom-color:var(--good);color:var(--good);opacity:1;font-style:normal}
 
-  .inrow{display:flex;gap:10px;margin-top:22px}
+  .inrow{display:flex;gap:10px;margin-top:18px}
   input[type=text]{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
     color:var(--txt);font-size:17px;padding:13px 14px;outline:none;transition:border-color .2s}
   input[type=text]:focus{border-color:var(--accent)}
@@ -92,9 +119,14 @@
   .fb .grid td.k{font-family:var(--jp);font-size:15px;color:#c6d2e2}
   .fb .grid tr.hi td{color:var(--good)} .fb .grid tr.hi td.k{color:var(--good)}
 
-  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
-  .hintbtn{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline}
-  .hintbtn:hover{color:var(--accent)}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+  .hintbtn{background:none;border:0;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;padding:6px 0}
+  .hintbtn:hover{color:var(--accent);filter:none}
+  .hintbtn::before{content:'💡 '}
+  .foot button.ghost{min-height:38px;padding:8px 16px;font-size:14px}
+  .linkbtn{background:none;border:0;color:#5b6675;font-size:12px;font-weight:500;padding:0 0 0 10px;min-height:0;cursor:pointer}
+  .linkbtn:hover{color:var(--bad);filter:none}
+  .stats{align-items:center}
   .hint{display:none;margin-top:12px;font-size:13px;color:#c6d2e2;background:rgba(110,168,254,.08);
     border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.6}
   .hint.show{display:block}
@@ -140,7 +172,7 @@
     .en{font-size:20px}
     .jp{font-size:20px;line-height:1.85}
     .rom{font-size:13px}
-    .blank{min-width:84px}
+    .blank{min-width:64px}
     .inrow{flex-direction:column;gap:10px}
     .inrow button{width:100%}
     input[type=text]{width:100%;font-size:17px}
@@ -227,16 +259,16 @@
   <div id="quiz" style="display:none">
     <div class="bar"><i id="prog"></i></div>
     <div class="stats">
-      <span>Question <b id="qn">1</b> / <b id="qtot">25</b></span>
+      <span>Question <b id="qn">1</b> / <b id="qtot">25</b><button class="linkbtn" id="quit" type="button">End round</button></span>
       <span>Correct <b id="sc">0</b> &nbsp;·&nbsp; Streak <b id="st">0</b> 🔥</span>
     </div>
     <div class="card" id="card">
-      <div class="badge" id="badge"></div><div class="regtag" id="reg" hidden></div>
+      <div class="tags"><div class="badge" id="badge"></div><div class="regtag" id="reg" hidden></div></div>
       <p class="en" id="en"></p>
       <div class="base" id="base"></div>
-      <div class="opt" id="opt"></div>
       <p class="jp" id="jp"></p>
       <p class="rom" id="rom"></p>
+      <div class="opt" id="opt"></div>
       <form class="inrow" id="ansForm" action="#" onsubmit="return false">
         <input type="text" id="ans" placeholder="your answer in romaji…" autocomplete="off"
                autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="latin">
@@ -245,11 +277,12 @@
       <div class="hint" id="hint"></div>
       <div class="fb" id="fb"></div>
       <div class="foot">
-        <button class="hintbtn" id="hintBtn">Show me the rule</button>
-        <button class="ghost" id="skip">Skip →</button>
+        <span><button class="hintbtn" id="hintBtn" type="button">Show the rule</button>
+        <button class="hintbtn" id="typeBtn" type="button" style="margin-left:14px">Type it instead</button></span>
+        <button class="ghost" id="skip" type="button">Skip →</button>
       </div>
     </div>
-    <div class="kbd keysonly"><b>Enter</b> to check · <b>Enter</b> again to continue · <b>Esc</b> to quit round</div>
+    <div class="kbd keysonly"><b>1</b>–<b>6</b> pick an option · <b>Enter</b> check / next · <b>Esc</b> end round</div>
   </div>
 
   <div id="end" class="card" style="display:none">
@@ -656,6 +689,7 @@ function nudge(user,q){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let deck=[],idx=0,score=0,streak=0,best=0,missed=[],attempt=0,state='input';
+let picked=null;
 let mFilter='all',tFilter='all',fFilter='all',cFilter='all',roundLen=25;
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -733,15 +767,22 @@ function render(){
     $('base').style.display='inline-flex';
     $('base').innerHTML='<span>base</span><span class="bj">'+esc(q.b)+'</span><span class="brr">'+esc(q.br)+'</span><span>· '+esc(q.g)+'</span>';
   } else $('base').style.display='none';
+  picked=null;
   if(q.opts){
     $('opt').className='opt show';
-    $('opt').innerHTML='<span class="lbl">choose:</span>'+q.opts.map(o=>'<span class="o"><span>'+esc(o.j)+'</span>'+esc(o.r)+'</span>').join('');
-  } else $('opt').className='opt';
+    $('opt').innerHTML=q.opts.map((o,i)=>
+      '<button type="button" class="o" data-i="'+i+'"><span class="oj">'+esc(o.j)+'</span>'
+      +'<span class="or">'+esc(o.r)+'</span>'+(i<9?'<span class="ok">'+(i+1)+'</span>':'')+'</button>').join('');
+    $('ans').placeholder='tap an option — or type it in romaji…';
+  } else { $('opt').className='opt'; $('opt').innerHTML=''; $('ans').placeholder='your answer in romaji…'; }
+  $('hintBtn').style.display='';
+  $('ansForm').className = 'inrow' + (q.opts ? ' optmode' : '');
+  $('typeBtn').style.display = q.opts ? '' : 'none';
   if(q.ns){ $('jp').style.display='none'; $('rom').style.display='none'; }
   else{
     $('jp').style.display=''; $('rom').style.display='';
     $('jp').innerHTML=esc(q.jp[0])+'<span class="blank">　　　</span>'+esc(q.jp[1]);
-    $('rom').innerHTML=esc(q.rom[0])+'<span class="blank">＿＿</span>'+esc(q.rom[1]);
+    $('rom').innerHTML=esc(q.rom[0])+'<span class="blank">&nbsp;</span>'+esc(q.rom[1]);
   }
   $('card').classList.remove('reveal');
   $('hint').className='hint'; $('hint').innerHTML=RULES[ruleKey(q)];
@@ -756,6 +797,25 @@ function reveal(){
   $('jp').innerHTML=esc(q.jp[0])+'<span class="blank">'+esc(q.a)+'</span>'+esc(q.jp[1]);
   $('rom').innerHTML=esc(q.rom[0])+'<span class="blank">'+esc(q.ar[0])+'</span>'+esc(q.rom[1]);
 }
+function markOpts(q, chosen){
+  if(!q.opts) return;
+  const u = chosen ? norm(chosen) : null;
+  const ok = q.ar.map(norm);
+  [...$('opt').children].forEach((b,i)=>{
+    const r = norm(q.opts[i].r);
+    b.disabled = true;
+    if(ok.includes(r)) b.classList.add('right');
+    else if(u && r===u) b.classList.add('wrong');
+  });
+  $('opt').classList.add('done');
+}
+function pick(i){
+  const q=deck[idx];
+  if(state!=='input' || !q.opts || !q.opts[i]) return;
+  picked = q.opts[i];
+  $('ans').value = q.opts[i].r;
+  check();
+}
 const answerBlock=q=>'<div class="ans">'+esc(q.a)+'</div><div class="ansr">'+esc(q.ar[0])+'</div>';
 
 function check(){
@@ -763,11 +823,12 @@ function check(){
   const q=deck[idx], val=$('ans').value;
   if(!val.trim()) return;
   const res=judge(val,q.ar,q), fb=$('fb');
+  const said = picked ? 'You chose <b>'+esc(picked.j)+'</b>' : 'You wrote <b>'+esc(val.trim())+'</b>';
 
   if(res.v==='right'){
     score++; streak++; if(streak>best) best=streak;
     $('sc').textContent=score; $('st').textContent=streak;
-    reveal();
+    reveal(); markOpts(q, val);
     fb.className='fb show good';
     fb.innerHTML='<div class="t">✓ '+(streak>=4?('Correct — '+streak+' in a row 🔥'):'Correct!')+'</div>'
       +answerBlock(q)+'<div class="rule">'+RULES[ruleKey(q)]+'</div>';
@@ -784,12 +845,12 @@ function check(){
     $('ans').select(); if(!IS_TOUCH) $('ans').focus(); return;
   }
   streak=0; $('st').textContent=0;
-  missed.push({q,given:val.trim()});
-  reveal();
+  missed.push({q,given:picked ? picked.j : val.trim()});
+  reveal(); markOpts(q, val);
   const n=nudge(val,q);
   fb.className='fb show bad';
   fb.innerHTML='<div class="t">✕ Not quite</div>'
-    +'<div>You wrote <b>'+esc(val.trim())+'</b> — the answer is:</div>'+answerBlock(q)
+    +'<div>'+said+' — the answer is:</div>'+answerBlock(q)
     +(n?'<div class="rule">'+n+'</div>':'')
     +'<div class="rule">'+RULES[ruleKey(q)]+'</div>'+grid(q);
   $('card').classList.add('shake'); setTimeout(()=>$('card').classList.remove('shake'),400);
@@ -798,13 +859,21 @@ function check(){
 function finishQ(){
   state='done'; $('ans').disabled=true;
   $('go').textContent=(idx===deck.length-1)?'See results →':'Next →';
-  $('skip').style.display='none'; if(!IS_TOUCH) $('go').focus();
+  $('skip').style.display='none'; $('hintBtn').style.display='none'; $('hint').classList.remove('show');
+  $('typeBtn').style.display='none'; $('ansForm').classList.add('answered');
+  if(!IS_TOUCH) $('go').focus();
+}
+function quitRound(){
+  const answered = idx + (state==='done' ? 1 : 0);
+  if(answered===0){ $('quiz').style.display='none'; $('start').style.display=''; updCnt(); return; }
+  deck = deck.slice(0, answered);
+  end();
 }
 function next(){ idx++; if(idx>=deck.length){ end(); return; } render(); }
 function skip(){
   const q=deck[idx]; streak=0; $('st').textContent=0;
   missed.push({q,given:'(skipped)'});
-  reveal();
+  reveal(); markOpts(q, null);
   $('fb').className='fb show warn';
   $('fb').innerHTML='<div class="t">→ Skipped</div>'+answerBlock(q)
     +'<div class="rule">'+RULES[ruleKey(q)]+'</div>'+grid(q);
@@ -849,7 +918,10 @@ function end(){
 document.addEventListener('click', function(e){
   const el = e.target.closest('button, .hintbtn');
   if(!el) return;
+  if(el.classList.contains('o') && el.dataset.i!==undefined){ e.preventDefault(); pick(+el.dataset.i); return; }
   switch(el.id){
+    case 'quit':     e.preventDefault(); quitRound(); break;
+    case 'typeBtn':  e.preventDefault(); $('ansForm').classList.add('typing'); $('typeBtn').style.display='none'; $('ans').focus(); break;
     case 'startBtn': e.preventDefault(); begin(shuffle(pool()).slice(0,roundLen)); break;
     case 'go':       e.preventDefault(); check(); break;
     case 'skip':     e.preventDefault(); skip(); break;
@@ -860,7 +932,11 @@ document.addEventListener('click', function(e){
 });
 $('ansForm').addEventListener('submit', function(e){ e.preventDefault(); check(); });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && $('quiz').style.display!=='none'){ end(); return; }
+  if(e.key==='Escape' && $('quiz').style.display!=='none'){ quitRound(); return; }
+  if(/^[1-9]$/.test(e.key) && $('quiz').style.display!=='none' && state==='input'){
+    const q=deck[idx];
+    if(q && q.opts && !(e.target && e.target.id==='ans' && e.target.value)){ e.preventDefault(); pick(+e.key-1); return; }
+  }
   if(e.key!=='Enter') return;
   if(e.target && e.target.id==='ans') return;   // the form's submit handler owns this one
   if($('quiz').style.display==='none'){
